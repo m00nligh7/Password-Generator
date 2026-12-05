@@ -2,29 +2,26 @@ package com.moonlight.passwordgenerator;
 
 import java.util.Random;
 import java.util.Scanner;
+
+import com.moonlight.passwordgenerator.enums.SymbolType;
+
 public class PasswordGenerator {
     public static void main(String[] args){
-        String[] bigLetters = {"A", "B", "C", "D", "E",
-                                    "F", "G", "H", "I", "J",
-                                    "K", "L", "M", "N", "O",
-                                    "P", "Q", "R", "S", "T",
-                                    "U", "V", "W", "X", "Y", "Z"}; 
-        String[] smallLetters = {"a", "b", "c", "d", "e",
-                                    "f", "g", "h", "i", "j",
-                                    "k", "l", "m", "n", "o",
-                                    "p", "q", "r", "s", "t",
-                                    "u", "v", "w", "x", "y", "z"};
-        String[] numbers = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9"};
-        String[] specialSymbols = {"!", "@", "#", "$", "%",
-                                    "&", "*", "-", "_", "!",
-                                    "?", "+", "="};
+
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+
+        String uppercaseAlphabet = SymbolType.UPPERCASE.getSymbols();
+        String lowercaseAlphabet = SymbolType.LOWERCASE.getSymbols();
+        String digits = SymbolType.DIGITS.getSymbols();
+        String specialSymbols = SymbolType.SPECIAL_SYMBOLS.getSymbols();
+
+        StringBuilder symbols = new StringBuilder("");
+
         byte symbolCount = 0;
         byte randomNumber = 0;
         byte choice = 0;
-        String[] customArray = {};
         String generatedPassword = "";
-        Scanner scanner = new Scanner(System.in);
-        Random random = new Random();
         
         try{
             System.out.print("How many characters will the be in the password? ");
@@ -48,15 +45,14 @@ public class PasswordGenerator {
             System.out.print("Your choice (Type it like 1 or 3): ");
             choice = scanner.nextByte();
             if(choice == 1){
-                customArray = concatArray(customArray, bigLetters);
+                symbols.append(uppercaseAlphabet);
             }
             else if(choice == 2){
-                customArray = concatArray(customArray, smallLetters);
+                symbols.append(lowercaseAlphabet);
             }
             else if(choice == 3){
-                customArray = concatArray(customArray, bigLetters);
-                customArray = concatArray(customArray, smallLetters);
-                
+                symbols.append(uppercaseAlphabet);
+                symbols.append(lowercaseAlphabet);
             }
             else{
                 System.out.println("Error: You chose the wrong option.");
@@ -74,15 +70,14 @@ public class PasswordGenerator {
             System.out.print("Your choice (Type it like 1 or 3): ");
             choice = scanner.nextByte();
             if(choice == 1){
-                customArray = concatArray(customArray, specialSymbols);
+                symbols.append(specialSymbols);
             }
             else if(choice == 2){
-                customArray = concatArray(customArray, numbers);
+                symbols.append(digits);
             }
             else if(choice == 3){
-                customArray = concatArray(customArray, specialSymbols);
-                customArray = concatArray(customArray, numbers);
-                
+                symbols.append(specialSymbols);
+                symbols.append(digits);
             }
             else{
                 System.out.println("Error: You chose the wrong option.");
@@ -94,24 +89,11 @@ public class PasswordGenerator {
         
         // Lets finally generate our amazing password :3
         for(byte i = 1; i <= symbolCount; i++){
-            //System.out.println(customArray.length); // test
-            randomNumber = (byte)random.nextInt(customArray.length);
-            generatedPassword += customArray[randomNumber];
+            randomNumber = (byte)random.nextInt(symbols.length());
+            generatedPassword += symbols.charAt(randomNumber);
             
         }
         System.out.println("Your password is: " + generatedPassword);
         scanner.close();
-    }
-
-    public static String[] concatArray(String[] mainArray, String[] additionalArray){
-        String[] result = new String[mainArray.length + additionalArray.length];
-        for(int i = 0; i < mainArray.length; i++){
-            result[i] = mainArray[i];
-        }
-        for(int i = 0; i < additionalArray.length; i++){
-            result[mainArray.length + i] = additionalArray[i];
-        }
-
-        return result;
     }
 }
