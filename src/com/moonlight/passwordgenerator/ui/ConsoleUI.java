@@ -1,4 +1,4 @@
-package com.moonlight.passwordgenerator;
+package com.moonlight.passwordgenerator.ui;
 
 import java.util.Scanner;
 
@@ -6,7 +6,7 @@ import com.moonlight.passwordgenerator.service.PasswordGenerator;
 import com.moonlight.passwordgenerator.dto.PasswordConfigDTO;
 
 public class ConsoleUI {
-    public static void main(String[] args){
+    public static void runUI(){
         Scanner scanner = new Scanner(System.in);
         PasswordConfigDTO passwordConfigDTO = new PasswordConfigDTO();
         
